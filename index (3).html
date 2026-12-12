@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="P1M — Programar Primeiro Movimento. Um ecossistema de plataformas e serviços que ajuda pessoas e empresas a transformar objetivos em ação.">
+  <meta name="theme-color" content="#090909">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="P1M — Programar Primeiro Movimento">
+  <meta property="og:description" content="O futuro não acontece por acaso. Começa com o primeiro movimento.">
+  <meta property="og:url" content="https://p1m.life/">
+  <title>P1M — Programar Primeiro Movimento</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#090909; --surface:#111311; --surface2:#171a17; --text:#f5f2eb;
+      --muted:#aaa99f; --gold:#c9a45c; --gold2:#e2c27e; --line:rgba(201,164,92,.22);
+      --header:rgba(9,9,9,.88); --shadow:0 20px 60px rgba(0,0,0,.24);
+      --max:1160px; --radius:22px; --green:#37c871;
+    }
+    html[data-theme="light"] {
+      color-scheme:light; --bg:#f6f4ef; --surface:#fff; --surface2:#eeece5;
+      --text:#171812; --muted:#625f56; --gold:#98732f; --gold2:#76571e;
+      --line:rgba(130,98,38,.22); --header:rgba(246,244,239,.92);
+      --shadow:0 18px 50px rgba(35,29,17,.08);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .25s,color .25s}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(var(--max),91%);margin:auto}
+    .skip{position:absolute;left:12px;top:-60px;background:var(--gold);color:#111;padding:10px 14px;border-radius:8px;z-index:100;font-weight:800}
+    .skip:focus{top:12px}
+    header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .logo{font-size:29px;font-weight:950;letter-spacing:-1.8px}.logo span{color:var(--gold)}
+    nav ul{display:flex;align-items:center;gap:23px;list-style:none;color:var(--muted);font-size:13px;font-weight:700}
+    nav a:hover,.footer-links a:hover{color:var(--gold)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .theme-toggle,.menu{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 12px;cursor:pointer;font-size:12px;font-weight:750}
+    .menu{display:none;font-size:19px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:999px;font-weight:850;font-size:13px;border:1px solid transparent;transition:transform .2s,border-color .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--gold);color:#111}
+    .btn-outline{border-color:var(--line);color:var(--text)}
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+    .eyebrow{color:var(--gold);font-weight:850;letter-spacing:2px;text-transform:uppercase;font-size:11px;margin-bottom:16px}
+    .hero{min-height:650px;padding:112px 0 78px;display:flex;align-items:center;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:570px;height:570px;border-radius:50%;background:rgba(201,164,92,.11);filter:blur(105px);right:-180px;top:-170px;pointer-events:none}
+    .hero:after{content:"";position:absolute;width:410px;height:410px;border:1px solid var(--line);border-radius:50%;right:5%;top:20%;opacity:.55;pointer-events:none}
+    .hero-inner{position:relative;z-index:1}
+    .hero .eyebrow{display:flex;align-items:center;gap:10px}
+    .hero .eyebrow:before{content:"";width:27px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(46px,7vw,84px);line-height:1.02;letter-spacing:-4px;max-width:920px;font-weight:880}
+    h1 span,.gold{color:var(--gold)}
+    .hero-copy{font-size:18px;color:var(--muted);max-width:760px;margin:26px 0 30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-note{margin-top:58px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:30px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+    .hero-note strong{color:var(--gold);font-size:11px;letter-spacing:1px}
+    section{padding:86px 0}
+    .section-head{max-width:760px;margin-bottom:36px}
+    .section-head h2{font-size:clamp(32px,4.4vw,53px);line-height:1.08;letter-spacing:-2px;margin-bottom:13px}
+    .section-head p{color:var(--muted);font-size:16px}
+    .path-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:stretch}
+    .path{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;min-height:275px;box-shadow:var(--shadow)}
+    .path.primary{background:linear-gradient(145deg,rgba(55,200,113,.12),var(--surface) 65%);border-color:rgba(55,200,113,.5)}
+    .path-kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold);font-weight:850;margin-bottom:16px}
+    .path h3{font-size:22px;line-height:1.2;letter-spacing:-.5px;margin-bottom:10px}
+    .path p{color:var(--muted);font-size:14px;margin-bottom:22px}
+    .path .card-link{margin-top:auto}
+    .card-link{color:var(--gold);font-size:13px;font-weight:850}
+    .card-link:hover{color:var(--gold2)}
+    .ecosystem{background:var(--surface2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+    .project{--accent:var(--gold);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;min-height:300px;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+    .project:hover{transform:translateY(-4px);border-color:var(--accent)}
+    .project:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent)}
+    .project.network{--accent:#37c871}
+    .project.bamboo{--accent:#a9c77c}
+    .project.nexa{--accent:#8d9de8}
+    .project.hub{--accent:#d69b65}
+    .project-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
+    .project-mark{font-size:19px;font-weight:950;letter-spacing:-.8px}
+    .project-mark span{color:var(--accent)}
+    .status{font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:850;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--accent);white-space:nowrap}
+    .project h3{font-size:25px;letter-spacing:-.7px;margin-bottom:9px}
+    .project .audience{font-size:13px;color:var(--text);font-weight:750;margin-bottom:8px}
+    .project p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:20px}
+    .project .card-link{margin-top:auto;color:var(--accent)}
+    .ecosystem-note{margin-top:22px;color:var(--muted);font-size:12px}
+    .connection{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:35px}
+    .connection-step{padding:22px 20px;border-top:1px solid var(--gold);position:relative}
+    .connection-step:not(:last-child):after{content:"→";position:absolute;right:-8px;top:12px;color:var(--gold);font-size:20px;z-index:1}
+    .connection-step small{color:var(--gold);font-weight:900;letter-spacing:1px}
+    .connection-step h3{font-size:18px;margin:9px 0 5px}
+    .connection-step p{font-size:13px;color:var(--muted)}
+    .connection-close{margin-top:20px;color:var(--muted);font-size:15px}
+    .founder-wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:35px;align-items:center}
+    .founder-mark{min-height:260px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,var(--surface2),var(--surface));display:flex;align-items:center;justify-content:center}
+    .founder-mark span{font-size:76px;font-weight:950;letter-spacing:-7px;color:var(--gold)}
+    .founder-copy h3{font-size:30px;letter-spacing:-1px;margin-bottom:4px}
+    .founder-role{color:var(--gold);font-size:13px;font-weight:800;margin-bottom:17px}
+    .founder-copy p{color:var(--muted);max-width:680px}
+    .founder-quote{font-size:20px!important;color:var(--text)!important;margin-top:20px;padding-left:18px;border-left:2px solid var(--gold)}
+    .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    details{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:19px 21px}
+    summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:15px}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+    details[open] summary:after{content:"−"}
+    details p{color:var(--muted);font-size:14px;margin-top:13px}
+    .contact{background:var(--gold);color:#111;border-radius:26px;padding:50px;position:relative;overflow:hidden}
+    .contact .eyebrow{color:#32250e}
+    .contact h2{font-size:clamp(34px,5vw,55px);line-height:1.05;letter-spacing:-2px;max-width:700px}
+    .contact p{max-width:620px;margin:15px 0 24px;color:#302719}
+    .contact .btn{background:#111;color:#fff}
+    footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:12px}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+    .footer-brand{color:var(--text);font-weight:850;margin-bottom:4px}
+    .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:25px;padding-top:18px;border-top:1px solid var(--line)}
+    .disclaimer{margin-top:17px;max-width:900px}
+    :focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+    @media(max-width:900px){
+      nav ul{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:10px 5%;background:var(--bg);border-bottom:1px solid var(--line)}
+      nav ul.open{display:flex}nav ul li a{display:block;padding:13px 0;border-bottom:1px solid var(--line)}
+      .menu{display:block}.nav-cta{display:none}
+      .path-grid{grid-template-columns:1fr 1fr}.path.primary{grid-column:1/-1}
+      .connection{grid-template-columns:repeat(2,1fr);row-gap:12px}
+      .connection-step:nth-child(2):after{display:none}
+    }
+    @media(max-width:620px){
+      .nav{min-height:68px}.hero{min-height:auto;padding:82px 0 65px}h1{letter-spacing:-2.5px}
+      section{padding:66px 0}.hero-copy{font-size:16px}.hero:after{width:230px;height:230px;right:-100px;top:10%}
+      .hero-note{gap:12px;flex-direction:column;margin-top:42px}
+      .path-grid,.project-grid,.faq-list,.founder-wrap{grid-template-columns:1fr}
+      .path.primary{grid-column:auto}.path{min-height:230px}
+      .connection{grid-template-columns:1fr}.connection-step:after{display:none!important}
+      .founder-mark{min-height:180px}.founder-mark span{font-size:62px}
+      .contact{padding:34px 25px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#inicio" aria-label="P1M — início">P<span>1</span>M</a>
+    <nav aria-label="Navegação principal">
+      <ul id="navMenu">
+        <li><a href="#percursos">Para quem</a></li>
+        <li><a href="#ecossistema">Ecossistema</a></li>
+        <li><a href="#ligacao">Como se liga</a></li>
+        <li><a href="#fundador">A P1M</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Mudar para tema claro">☼ Claro</button>
+      <a class="btn btn-primary nav-cta" href="https://network.p1m.life/">Começar ↗</a>
+      <button class="menu" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="inicio">
+    <div class="container hero-inner">
+      <div class="eyebrow">P1M — Programar Primeiro Movimento</div>
+      <h1>O futuro não acontece por acaso.<br><span>Começa com o primeiro movimento.</span></h1>
+      <p class="hero-copy">A P1M cria plataformas e serviços que ajudam pessoas e empresas a transformar objetivos em ação — através de comunidade, organização financeira, desenvolvimento de projetos e tecnologia.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#percursos">Escolhe o teu primeiro movimento ↓</a>
+        <a class="btn btn-outline" href="https://network.p1m.life/">Entrar na Network ↗</a>
+      </div>
+      <div class="hero-note">
+        <span><strong>01</strong> Pensar com intenção</span>
+        <span><strong>02</strong> Agir com propósito</span>
+        <span><strong>03</strong> Evoluir continuamente</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="percursos">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Começa por ti</div>
+        <h2>Qual é o teu <span class="gold">primeiro movimento?</span></h2>
+        <p>Há diferentes caminhos para avançar. Escolhe aquele que melhor corresponde ao que procuras neste momento.</p>
+      </div>
+      <div class="path-grid">
+        <article class="path primary">
+          <div class="path-kicker">A porta principal · Network P1M</div>
+          <h3>Tenho um objetivo e não quero crescer sozinho.</h3>
+          <p>Encontra uma comunidade onde podes aprender, colaborar, organizar objetivos e transformar ideias em próximos passos.</p>
+          <a class="card-link" href="https://network.p1m.life/">Entrar na comunidade ↗</a>
+          <a class="card-link" style="margin-top:10px" href="https://network.p1m.life/">Conhecer a Network P1M ↗</a>
+        </article>
+        <article class="path">
+          <div class="path-kicker">Bamboo Finance</div>
+          <h3>Quero organizar melhor o meu dinheiro.</h3>
+          <p>Conhece uma plataforma em desenvolvimento para acompanhar e organizar as tuas finanças pessoais.</p>
+          <a class="card-link" href="https://bamboo.p1m.life/">Pedir acesso antecipado ↗</a>
+        </article>
+        <article class="path">
+          <div class="path-kicker">Nexa + Business Hub</div>
+          <h3>Tenho uma empresa ou um projeto para desenvolver.</h3>
+          <p>Explora soluções digitais para o teu negócio ou manifesta interesse numa plataforma que aproxima projetos e capital.</p>
+          <a class="card-link" href="#ecossistema">Explorar soluções ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ecosystem" id="ecossistema">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">O ecossistema P1M</div>
+        <h2>Quatro frentes. <span class="gold">Uma visão comum.</span></h2>
+        <p>Cada plataforma tem uma função própria e encontra-se numa fase diferente. Descobre para quem foi pensada, o que procura resolver e como podes dar o próximo passo.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project network">
+          <div class="project-top"><div class="project-mark">P<span>1</span>M NETWORK</div><span class="status">Disponível</span></div>
+          <h3>Network P1M</h3>
+          <div class="audience">Para pessoas com objetivos que querem aprender e colaborar.</div>
+          <p>Uma comunidade com objetivos, tarefas, cursos, grupos, eventos e mentoria. Um espaço para transformar intenção em ação e crescer em conjunto.</p>
+          <a class="card-link" href="https://network.p1m.life/">Criar conta gratuita ↗</a>
+        </article>
+        <article class="project bamboo">
+          <div class="project-top"><div class="project-mark">BAM<span>BOO</span></div><span class="status">Acesso antecipado</span></div>
+          <h3>Bamboo Finance</h3>
+          <div class="audience">Para quem quer organizar as suas finanças pessoais.</div>
+          <p>Uma plataforma de organização e acompanhamento financeiro pessoal. O acesso encontra-se numa fase antecipada de disponibilização.</p>
+          <a class="card-link" href="https://bamboo.p1m.life/">Pedir acesso antecipado ↗</a>
+        </article>
+        <article class="project nexa">
+          <div class="project-top"><div class="project-mark">NEXA</div><span class="status">Manifestar interesse</span></div>
+          <h3>Nexa</h3>
+          <div class="audience">Para projetos que procuram capital e pessoas que querem conhecer projetos.</div>
+          <p>Uma plataforma orientada a aproximar projetos e capital. Podes manifestar interesse e acompanhar a evolução da iniciativa. Não existe promessa de rentabilidade; qualquer investimento envolve risco, incluindo perda de capital.</p>
+          <a class="card-link" href="https://nexa.p1m.life/">Manifestar interesse ↗</a>
+        </article>
+        <article class="project hub">
+          <div class="project-top"><div class="project-mark">P1M <span>BUSINESS HUB</span></div><span class="status">Disponível</span></div>
+          <h3>Business Hub</h3>
+          <div class="audience">Para empresas e empreendedores que precisam de soluções digitais.</div>
+          <p>Desenvolvimento de websites, lojas online, automação e soluções digitais ajustadas às necessidades de cada negócio.</p>
+          <a class="card-link" href="https://hub.p1m.life/">Pedir orçamento ↗</a>
+        </article>
+      </div>
+      <p class="ecosystem-note">As plataformas podem ter experiências e conteúdos próprios. Consulta cada projeto para conhecer a respetiva informação e condições de acesso.</p>
+    </div>
+  </section>
+
+  <section id="ligacao">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Uma visão integrada</div>
+        <h2>Como as peças <span class="gold">se ligam.</span></h2>
+        <p>O ecossistema P1M reúne diferentes ferramentas e iniciativas que podem acompanhar etapas distintas do percurso de uma pessoa ou de um projeto.</p>
+      </div>
+      <div class="connection">
+        <div class="connection-step"><small>01 · PESSOAS</small><h3>Network P1M</h3><p>Comunidade, conhecimento e colaboração.</p></div>
+        <div class="connection-step"><small>02 · FINANÇAS</small><h3>Bamboo Finance</h3><p>Organização e acompanhamento financeiro pessoal.</p></div>
+        <div class="connection-step"><small>03 · PROJETOS</small><h3>Nexa</h3><p>Projetos e interesse em oportunidades de capital.</p></div>
+        <div class="connection-step"><small>04 · NEGÓCIOS</small><h3>Business Hub</h3><p>Tecnologia e soluções digitais para empresas.</p></div>
+      </div>
+      <p class="connection-close">Cada plataforma resolve uma parte do caminho. Juntas, formam o ecossistema P1M — com espaço para novos objetivos, ideias e movimentos.</p>
+    </div>
+  </section>
+
+  <section id="fundador">
+    <div class="container">
+      <div class="founder-wrap">
+        <div class="founder-mark" aria-label="Identidade visual P1M"><span>P1M</span></div>
+        <div class="founder-copy">
+          <div class="eyebrow">Quem está por trás</div>
+          <h3>Alfredo Jesus</h3>
+          <div class="founder-role">Fundador da P1M</div>
+          <p>A P1M nasceu de uma ideia simples: criar plataformas e serviços que ajudem pessoas e empresas a transformar intenção em ação. Uma visão que acredita no valor do conhecimento, da iniciativa e da colaboração.</p>
+          <p class="founder-quote">“O primeiro movimento é teu. O caminho faz-se acompanhado.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Perguntas frequentes</div>
+        <h2>O que precisas <span class="gold">de saber.</span></h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>O que é a P1M?</summary><p>A P1M — Programar Primeiro Movimento — é um ecossistema de plataformas e serviços que procura ajudar pessoas e empresas a transformar objetivos e ideias em ação.</p></details>
+        <details><summary>Por onde devo começar?</summary><p>A Network P1M é a principal porta de entrada. Se procuras uma comunidade para aprender, organizar objetivos e colaborar, começa por aí.</p></details>
+        <details><summary>É gratuito participar?</summary><p>A Network P1M disponibiliza a criação de conta gratuita. As condições de acesso de cada plataforma ou serviço devem ser consultadas na respetiva página.</p></details>
+        <details><summary>A P1M promete resultados financeiros?</summary><p>Não. A P1M não garante resultados financeiros nem rentabilidade. Qualquer decisão financeira ou de investimento deve ser ponderada tendo em conta os riscos envolvidos.</p></details>
+        <details><summary>Como posso falar com a P1M?</summary><p>Podes contactar a equipa através do endereço de correio eletrónico indicado nesta página.</p></details>
+        <details><summary>As plataformas estão todas disponíveis?</summary><p>Não. Cada projeto tem o seu próprio estado. A Network P1M e o Business Hub estão disponíveis, o Bamboo Finance encontra-se em acesso antecipado e a Nexa permite manifestar interesse.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="contact">
+        <div class="eyebrow">Vamos conversar</div>
+        <h2>Qual será o teu próximo movimento?</h2>
+        <p>Queres conhecer melhor a P1M, apresentar um projeto, procurar uma solução digital ou explorar uma colaboração? Estamos disponíveis para conversar.</p>
+        <a class="btn" href="mailto:info@p1m.life">Falar com a P1M ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <div><div class="footer-brand">P1M — Programar Primeiro Movimento</div><div>Ideias. Ação. Evolução.</div></div>
+      <div class="footer-links">
+        <a href="https://network.p1m.life/">Network P1M</a>
+        <a href="https://bamboo.p1m.life/">Bamboo Finance</a>
+        <a href="https://nexa.p1m.life/">Nexa</a>
+        <a href="https://hub.p1m.life/">Business Hub</a>
+        <a href="mailto:info@p1m.life">Contacto</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> P1M. Todos os direitos reservados.</span>
+      <span>Portugal</span>
+    </div>
+    <p class="disclaimer">A informação apresentada tem caráter geral e não constitui aconselhamento financeiro nem recomendação de investimento. A P1M não promete resultados financeiros. Investir envolve risco, incluindo a possibilidade de perda de capital. As plataformas podem encontrar-se em diferentes fases de disponibilização.</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('p1m-theme') || 'dark'; } catch (e) {}
+    if (savedTheme !== 'light' && savedTheme !== 'dark') savedTheme = 'dark';
+    root.setAttribute('data-theme', savedTheme);
+
+    function updateThemeButton() {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark ? '☼ Claro' : '☾ Escuro';
+      themeToggle.setAttribute('aria-label', isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+    }
+    updateThemeButton();
+
+    themeToggle.addEventListener('click', function () {
+      const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', nextTheme);
+      try { localStorage.setItem('p1m-theme', nextTheme); } catch (e) {}
+      updateThemeButton();
+    });
+
+    menuToggle.addEventListener('click', function () {
+      const isOpen = navMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  });
+</script>
+</body>
+</html>
